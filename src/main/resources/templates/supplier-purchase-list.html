@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Supplier Purchases</title>
+
+<link rel="stylesheet"
+      href="/css/supplier-purchase-list.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+
+<h2>Supplier Purchase History</h2>
+
+<a href="/supplier-purchases/new"
+   class="add-btn">
+
+    Add Purchase
+
+</a>
+
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Supplier</th>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Total</th>
+<th>Paid</th>
+<th>Remaining</th>
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="purchase : ${purchases}">
+
+<td th:text="${purchase.id}"></td>
+
+<td th:text="${purchase.supplier.supplierName}"></td>
+
+<td th:text="${purchase.product.productName}"></td>
+
+<td th:text="${purchase.quantity}"></td>
+
+<td th:text="${purchase.purchasePrice}"></td>
+
+<td th:text="${purchase.totalAmount}"></td>
+
+<td th:text="${purchase.paidAmount}"></td>
+
+<td th:text="${purchase.remainingAmount}"></td>
+
+<td th:text="${purchase.purchaseDate}"></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</body>
+
+</html>

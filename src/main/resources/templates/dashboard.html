@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Owner Dashboard</title>
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>InventoryPro</h1>
+
+    <p>Business Management Dashboard</p>
+
+</div>
+
+<div class="container">
+
+    <!-- Welcome -->
+
+    <div class="welcome-box">
+
+        <h2>
+
+            Welcome,
+
+            <span th:text="${ownerName}">
+                Business Owner
+            </span>
+
+            👋
+
+        </h2>
+
+        <p>
+
+            Manage your inventory, customers, suppliers and workers from one place.
+
+        </p>
+
+    </div>
+
+
+	<h2 class="section-title">
+
+	    📊 Business Overview
+
+	</h2>
+
+	<div class="cards">
+
+	    <!-- Total Customers -->
+
+	    <div class="card stats-card">
+
+	        <h3>Total Customers</h3>
+
+	        <div class="number"
+	             th:text="${totalCustomers}">
+	            0
+	        </div>
+
+	        <p class="small-text">
+	            Registered customers
+	        </p>
+
+	    </div>
+
+	    <!-- Total Products -->
+
+	    <div class="card stats-card">
+
+	        <h3>Total Products</h3>
+
+	        <div class="number"
+	             th:text="${totalProducts}">
+	            0
+	        </div>
+
+	        <p class="small-text">
+	            Products in inventory
+	        </p>
+
+	    </div>
+
+	    <!-- Pending Amount -->
+
+	    <div class="card stats-card">
+
+	        <h3>Pending Amount</h3>
+
+	        <div class="number">
+
+	            ₹ <span th:text="${totalPending}">
+	                0
+	            </span>
+
+	        </div>
+
+	        <p class="small-text">
+	            Amount to be collected
+	        </p>
+
+	    </div>
+
+	    <!-- Low Stock Alert -->
+
+	    <div class="card stats-card">
+
+	        <h3>Low Stock Alert</h3>
+
+	        <div class="number"
+	             th:text="${lowStockProducts}">
+	            0
+	        </div>
+
+	        <p class="small-text">
+
+	            Please review inventory
+
+	        </p>
+
+	    </div>
+
+	</div>
+
+
+    <!-- Customer -->
+
+    <h2 class="section-title">
+
+        👥 Customer Management
+
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>View Customers</h3>
+
+            <p>Manage all customer records.</p>
+
+            <a href="/customers/list"
+               class="btn">
+
+                View
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Add Customer</h3>
+
+            <p>Create a new customer.</p>
+
+            <a href="/customers/new"
+               class="btn">
+
+                Add
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Product -->
+
+    <h2 class="section-title">
+
+        📦 Product Management
+
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>View Products</h3>
+
+            <p>Manage inventory products.</p>
+
+            <a href="/products/list"
+               class="btn">
+
+                View
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Add Product</h3>
+
+            <p>Add a new product.</p>
+
+            <a href="/products/new"
+               class="btn">
+
+                Add
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Worker -->
+
+    <h2 class="section-title">
+
+        👷 Worker Management
+
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>View Workers</h3>
+
+            <p>Manage worker accounts.</p>
+
+            <a href="/workers/list"
+               class="btn">
+
+                View
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Add Worker</h3>
+
+            <p>Create a new worker.</p>
+
+            <a href="/workers/new"
+               class="btn">
+
+                Add
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Supplier -->
+
+    <h2 class="section-title">
+
+        🚚 Supplier Management
+
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>View Suppliers</h3>
+
+            <p>Manage supplier details.</p>
+
+            <a href="/suppliers/list"
+               class="btn">
+
+                View
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Add Supplier</h3>
+
+            <p>Create a supplier.</p>
+
+            <a href="/suppliers/new"
+               class="btn">
+
+                Add
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Purchase History</h3>
+
+            <p>Supplier purchase records.</p>
+
+            <a href="/supplier-purchases/list"
+               class="btn">
+
+                View
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Add Purchase</h3>
+
+            <p>Record supplier purchases.</p>
+
+            <a href="/supplier-purchases/new"
+               class="btn">
+
+                Add
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Header */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:rgba(15,23,42,0.95);
+    border-bottom:1px solid #1e293b;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#60a5fa;
+}
+
+/* Hero Section */
+
+.hero{
+    min-height:85vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+    animation:fadeUp 1s ease;
+}
+
+.hero span{
+    color:#60a5fa;
+}
+
+.hero p{
+    max-width:700px;
+    font-size:20px;
+    color:#cbd5e1;
+    line-height:1.6;
+    margin-bottom:35px;
+    animation:fadeUp 1.3s ease;
+}
+
+/* Buttons */
+
+.buttons{
+    animation:fadeUp 1.6s ease;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    margin:10px;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.login-btn{
+    background:#2563eb;
+    color:white;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(37,99,235,0.4);
+}
+
+.register-btn{
+    border:1px solid #60a5fa;
+    color:#60a5fa;
+}
+
+.register-btn:hover{
+    background:#60a5fa;
+    color:#0f172a;
+    transform:translateY(-3px);
+}
+
+/* Features */
+
+.features{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding-bottom:80px;
+}
+
+.card{
+    width:250px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card h3{
+    color:#60a5fa;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#cbd5e1;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #1e293b;
+    color:#94a3b8;
+}
+
+/* Animation */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

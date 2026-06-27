@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Add Supplier</title>
+
+<link rel="stylesheet" href="/css/supplier-form.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Supplier</h2>
+
+    <form th:action="@{/suppliers/save}"
+          th:object="${supplier}"
+          method="post">
+
+        <input type="hidden"
+               th:field="*{id}">
+
+        <label>Supplier Name</label>
+
+        <input type="text"
+               th:field="*{supplierName}"
+               required>
+
+        <label>Phone</label>
+
+        <input type="text"
+               th:field="*{phone}"
+               required>
+
+        <label>Address</label>
+
+        <textarea rows="3"
+                  th:field="*{address}"
+                  required>
+        </textarea>
+
+        <button type="submit">
+
+            Save Supplier
+
+        </button>
+
+    </form>
+
+    <a href="/suppliers/list"
+       class="back-btn">
+
+        View Suppliers
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
+

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Worker</title>
+
+<link rel="stylesheet" href="/css/worker-form.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Worker</h2>
+
+    <form th:action="@{/workers/save}"
+          th:object="${worker}"
+          method="post">
+
+        <label>Name</label>
+
+        <input type="text"
+               th:field="*{name}"
+               required>
+
+        <label>Email</label>
+
+        <input type="email"
+               th:field="*{email}"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               th:field="*{password}"
+               required>
+
+        <button type="submit">
+            Save Worker
+        </button>
+
+    </form>
+
+    <a href="/workers/list"
+       class="back-btn">
+       View Workers
+    </a>
+
+</div>
+
+</body>
+</html>

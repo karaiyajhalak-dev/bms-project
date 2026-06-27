@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Customer Form</title>
+
+<link rel="stylesheet" href="/css/customer-form.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 th:text="${customer.id == null ? 'Add Customer' : 'Edit Customer'}">
+        Add Customer
+    </h2>
+
+    <form th:action="@{/customers/save}"
+          th:object="${customer}"
+          method="post">
+
+        <!-- Hidden ID field for Edit -->
+        <input type="hidden" th:field="*{id}">
+
+        <label>Name</label>
+
+        <input type="text"
+               th:field="*{name}"
+               required>
+
+        <label>Phone</label>
+
+        <input type="text"
+               th:field="*{phone}"
+               required>
+
+        <label>Address</label>
+
+        <textarea th:field="*{address}"
+                  rows="3"></textarea>
+
+        <label>Pending Amount</label>
+
+        <input type="number"
+               step="0.01"
+               th:field="*{pendingAmount}">
+
+        <button type="submit"
+                th:text="${customer.id == null ? 'Save Customer' : 'Update Customer'}">
+            Save Customer
+        </button>
+
+    </form>
+
+    <a href="/customers/list"
+       class="back-btn">
+       View Customers
+    </a>
+
+</div>
+
+</body>
+</html>
